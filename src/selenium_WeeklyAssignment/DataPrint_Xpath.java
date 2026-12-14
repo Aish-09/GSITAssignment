@@ -24,6 +24,8 @@ public class DataPrint_Xpath {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+		
+		//List the header line
 
 		List<WebElement>headers = driver.findElements(
 				By.xpath("//table[@data-testid='user-table']/thead/tr/th")
@@ -34,7 +36,9 @@ public class DataPrint_Xpath {
 			System.out.print(header.getText() + "\t");
 		}
 		System.out.println();
-
+		
+		
+		//List the data from column
 
 		List<WebElement> reportIds = driver.findElements(
 				By.xpath("//table[@data-testid='user-table']/tbody/tr/td[4]/a")
@@ -44,15 +48,19 @@ public class DataPrint_Xpath {
 			System.out.print(id.getText() + " ");
 		}
 		System.out.println();
+		
+		
+		// List only Arjun data
 
 		List<WebElement> arjunCells = driver.findElements(
-				By.xpath("//td[text()='Arjun Desai']/parent::tr/td")
-				);
+				By.xpath("//tr[5]/td[@data-testid='cell-employee-id-5' or @data-testid='cell-name-5' or @data-testid='cell-department-5']"));
 		System.out.print("3) ");
 		for (WebElement cell : arjunCells) {
 			System.out.print(cell.getText() + "\t");
 		}
 		System.out.println();
+		
+		// List only Emp ID
 
 		List<WebElement> empIds = driver.findElements(
 				By.xpath("//table[@data-testid='user-table']/tbody/tr/td[1]")
@@ -62,6 +70,8 @@ public class DataPrint_Xpath {
 			System.out.print(empId.getText() + " ");
 		}
 		System.out.println();
+		
+		//List only the first 5 dept
 
 		List<WebElement> firstFiveDepts = driver.findElements(
 				By.xpath("//table[@data-testid='user-table']/tbody/tr[position() <= 5]/td[3]")
