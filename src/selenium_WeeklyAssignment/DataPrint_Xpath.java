@@ -54,11 +54,13 @@ public class DataPrint_Xpath {
 
 		List<WebElement> arjunCells = driver.findElements(
 				By.xpath("//tr[5]/td[@data-testid='cell-employee-id-5' or @data-testid='cell-name-5' or @data-testid='cell-department-5']"));
+//		By.xpath("//tr[5][td[@data-testid='cell-employee-id-5'] and td[@data-testid='cell-name-5'] and td[@data-testid='cell-department-5']]") Another method using and operator
 		System.out.print("3) ");
 		for (WebElement cell : arjunCells) {
 			System.out.print(cell.getText() + "\t");
 		}
 		System.out.println();
+		
 		
 		// List only Emp ID
 
